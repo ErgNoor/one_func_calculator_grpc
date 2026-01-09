@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package sqrt_calculator;
+
+service SqrtCalculator {
+  rpc CalculateSqrt(SqrtRequest) returns (SqrtResponse);
+}
+
+message SqrtRequest {
+  double import = 1;
+}
+
+message SqrtResponse {
+  double result = 1;
+  string error = 2; // для ошибок, например, отрицательное число
+}
